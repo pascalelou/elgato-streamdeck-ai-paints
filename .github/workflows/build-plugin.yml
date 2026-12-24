@@ -99,7 +99,7 @@ jobs:
           }
 
       - name: Upload Stream Deck package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ai-paints-build
           path: Release/com.f00d4tehg0dz.aipaints.streamDeckPlugin

@@ -166,7 +166,7 @@ export class GenerateAction extends SingletonAction<ActionSettings> {
         lastImageSeed: resolved.imageSeed
       };
       this.settingsByContext.set(actionId, updated);
-      await actionHandle.setImage(image);
+      if (actionHandle.isKey()) await actionHandle.setImage(image);
       await actionHandle.setSettings(updated);
       this.states.set(actionId, "success");
       await this.notify(actionId, "success", "Image generated successfully.", image, undefined, updated);
@@ -180,7 +180,7 @@ export class GenerateAction extends SingletonAction<ActionSettings> {
       this.states.set(actionId, "error");
       this.logger.error("Generation failed", normalized);
       await this.notify(actionId, "error", normalized.userMessage, null, normalized);
-      await actionHandle.showAlert();
+      if (actionHandle.isKey()) await actionHandle.showAlert();
       return null;
     } finally {
       clearTimeout(timeout);
@@ -231,7 +231,7 @@ export class GenerateAction extends SingletonAction<ActionSettings> {
     this.settingsByContext.set(actionHandle.id, settings);
     if (this.getState(actionHandle.id) === "generating") return;
     this.states.set(actionHandle.id, "idle");
-    if (settings.lastImage) await actionHandle.setImage(settings.lastImage);
+    if (settings.lastImage && actionHandle.isKey()) await actionHandle.setImage(settings.lastImage);
   }
 
   private async notify(
